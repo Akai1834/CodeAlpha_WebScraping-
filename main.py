@@ -156,10 +156,13 @@ def run_interactive():
             console.print(f"  [green]{idx:2d}.[/green] {cat}")
             
         cat_choice = IntPrompt.ask(
-            f"\nSelect a category number (1-{len(cat_list)})",
-            choices=[i for i in range(1, len(cat_list) + 1)],
-            show_choices=False
+            f"\nSelect a category number (1-{len(cat_list)})"
         )
+        while cat_choice<1 or cat_choice>len(cat_list):
+            console.print(f"[red]Invalid category number. Please try again.[/red]")
+            cat_choice = IntPrompt.ask(
+                f"\nSelect a category number (1-{len(cat_list)})"
+            )
         category_name = cat_list[cat_choice - 1]
         
     limit_pages = IntPrompt.ask("Limit pages to scrape? (0 for all pages)", default=0)
